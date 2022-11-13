@@ -15,14 +15,7 @@ Since I personally do not use VSCODE/ Platformio to build, but rather as IDE and
 cc1: some warnings being treated as errors.
 Just remove static from line 9, leaving it as: 
 
+```C
 // Standard ASCII 5x7 font
 const unsigned char font[] = {
-
-**ERROR 2** 
-Get rid of plastic logic classes since throw a bunch of errors like;
-.pio/libdeps/esp32dev/calepd/models/plasticlogic011.cpp:259:6: error: no declaration matches 'void PlasticLogic011::_waitBusy(const char*)'
- void PlasticLogic011::_waitBusy(const char* message){
-
-Maybe also get rid of accel since it's not implemented?
-.pio/libdeps/esp32dev/calepd/models/plasticlogic011.cpp:349:10: error: no declaration matches 'void PlasticLogic011::accelBegin()'
-     void PlasticLogic011::accelBegin() {
+```
