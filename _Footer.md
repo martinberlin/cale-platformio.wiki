@@ -1,0 +1,1 @@
+Developed and maintained by [Fasani Corporation](https://fasani.de) | Rev. 1.0
