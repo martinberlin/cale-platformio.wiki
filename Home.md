@@ -6,7 +6,7 @@ The aim of this repository is to make your life easier if you want to build epap
 
 ### However there are still a few gotchas
 
-Since I personally do not use VSCODE/ Platformio to build, but rather as IDE and I build in the command line with **idf.py** tools, there are a few issues to resolve when building it this way. Here my list, that is quite easy to resolve:
+Since I personally do not use VSCODE/ Platformio to build, but rather as IDE and I build in the command line with **idf.py** tools, there are a few issues to resolve when building it this way. Here my list, that is quite easy to resolve, and you should correct in order to build this and flash it using Platformio:
 
 **ERROR 1**
 
@@ -31,3 +31,5 @@ Parallel needs another component to interact with CapEPD, when you get this erro
     [.pio/build/esp32dev/lib934/calepd/models/parallel/ED060SC4.o] Error 1
 
 Either add as an additional [component epdiy](https://github.com/vroland/epdiy) or simply delete the parallel folder completely. Removing this from CMakeLists seems to have no effect at all, if it's there it will try to build it, failing since it won't find this required header file.
+
+If you have any idea about improving the experience of building this repository please write a detailed issue about it, or even better, a pull-request that will be reviewed by our team to give you feedback. Thanks for using our repository and enjoy building your firmware!
