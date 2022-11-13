@@ -13,7 +13,8 @@ Since I personally do not use VSCODE/ Platformio to build, but rather as IDE and
     .pio/libdeps/esp32dev/adafruit-gfx-library-esp-idf/glcdfont.c:9:28: error: 'font' defined but not used [-Werror=unused-const-variable=]
      static const unsigned char font[] = {
                                ^~~~
-cc1: some warnings being treated as errors.
+
+
 Just remove static from line 9, leaving it as: 
 
 ```C
