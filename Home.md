@@ -22,6 +22,8 @@ Just remove static from line 9, leaving it as:
 const unsigned char font[] = {
 ```
 
+However since font is only used internally it should be static. I don't really get why building it with Platformio returns this as an error that stops all the build. It should be simply a warning in my humble opinion.
+
 **ERROR 2**
 
 Parallel needs another component to interact with CapEPD, when you get this error:
