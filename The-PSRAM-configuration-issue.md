@@ -4,7 +4,7 @@ Then you will simply see the error **dram section does not fit** and you won't b
 
 ## How to know if the class uses PSRAM
 
-Simply open the class header, as an example **color/gdey073d46.h**:
+Simply open the class header, and scroll down to the private section, as an example below in **color/gdey073d46.h**:
 
 ```C
     uint8_t* _buffer = (uint8_t*)heap_caps_malloc(GDEY073D46_BUFFER_SIZE, MALLOC_CAP_SPIRAM);
