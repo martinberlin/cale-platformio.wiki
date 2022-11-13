@@ -1,5 +1,22 @@
 Configuring external SPI RAM in ESP-IDF is a breeze since once you open menuconfig, it basically chooses most right defines for you.
-But is not straight-forward when building IDF Firmware in Platformio IDE.
+But is not straight-forward when building IDF Firmware in Platformio IDE. Please note that PSRAM is only used in some classes like the big 12.48" or 7 color displays that have a buffer that is big enough to leave you very little DRAM available.
+Then you will simply see the error **dram section does not fit** and you won't be able to compile. That's why in those cases is essential to place this big buffer in the external RAM. 
+
+## How to know if the class uses PSRAM
+
+Simply open the class header, as an example **color/gdey073d46.h**:
+
+```C
+    uint8_t* _buffer = (uint8_t*)heap_caps_malloc(GDEY073D46_BUFFER_SIZE, MALLOC_CAP_SPIRAM);
+```
+
+If the buffer is instantiated using MALLOC_CAP_SPIRAM then this will be placed directly in the SPIRAM. Just update it if you don't use PSRAM to this:
+
+```C
+    uint8_t _buffer[GDEY073D46_BUFFER_SIZE];
+```
+
+## Adjusting platformio.ini to boot with PSRAM
 
 For that reason we loosed one hour testing configuration in order to leave a working version. We are using as a test MCU the Lolin 32 PRO that seems to have 8 MB PSRAM.
 
