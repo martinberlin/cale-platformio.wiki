@@ -9,9 +9,10 @@ The aim of this repository is to make your life easier if you want to build epap
 Since I personally do not use VSCODE/ Platformio to build, but rather as IDE and I build in the command line with **idf.py** tools, there are a few issues to resolve when building it this way. Here my list, that is quite easy to resolve:
 
 **ERROR 1**
-.pio/libdeps/esp32dev/adafruit-gfx-library-esp-idf/glcdfont.c:9:28: error: 'font' defined but not used [-Werror=unused-const-variable=]
- static const unsigned char font[] = {
-                            ^~~~
+
+    .pio/libdeps/esp32dev/adafruit-gfx-library-esp-idf/glcdfont.c:9:28: error: 'font' defined but not used [-Werror=unused-const-variable=]
+     static const unsigned char font[] = {
+                               ^~~~
 cc1: some warnings being treated as errors.
 Just remove static from line 9, leaving it as: 
 
@@ -19,3 +20,11 @@ Just remove static from line 9, leaving it as:
 // Standard ASCII 5x7 font
 const unsigned char font[] = {
 ```
+
+**ERROR 2**
+
+Parallel needs another component to interact with CapEPD, when you get this error:
+
+    [.pio/build/esp32dev/lib934/calepd/models/parallel/ED060SC4.o] Error 1
+
+Either add as an additional [component epdiy](https://github.com/vroland/epdiy) or simply delete the parallel folder completely. Removing this from CMakeLists seems to have no effect at all, if it's there it will try to build it, failing since it won't find this required header file.
