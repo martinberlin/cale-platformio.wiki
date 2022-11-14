@@ -22,7 +22,7 @@ Just remove static from line 9, leaving it as:
 const unsigned char font[] = {
 ```
 
-However since font is only used internally it should be static. I don't really get why building it with Platformio returns this as an error that stops all the build. It should be simply a warning in my humble opinion.
+However since font is only used internally it should be static. I don't really get why building it with Platformio returns this as an error that stops all the build. It should be simply a warning in my humble opinion. UPDATE: Know what and it will be solved soon!
 
 **ERROR 2**
 
@@ -31,5 +31,6 @@ Parallel needs another component to interact with CapEPD, when you get this erro
     [.pio/build/esp32dev/lib934/calepd/models/parallel/ED060SC4.o] Error 1
 
 Either add as an additional [component epdiy](https://github.com/vroland/epdiy) or simply delete the parallel folder completely. Removing this from CMakeLists seems to have no effect at all, if it's there it will try to build it, failing since it won't find this required header file.
+UPDATE: I know what to do here, will just create a define in build_flags to prevent building parallel or will just add EPDiy as a component (but that will make a bigger download)
 
 If you have any idea about improving the experience of building this repository please write a detailed issue about it, or even better, a pull-request that will be reviewed by our team to give you feedback. Thanks for using our repository and enjoy building your firmware!
