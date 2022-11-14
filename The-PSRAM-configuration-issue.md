@@ -28,7 +28,7 @@ My experimentation below was to have a platformio.ini setting that works with PS
 
 For that reason we loosed one hour testing configuration in order to leave a working version. We are using as a test MCU the Lolin 32 PRO that seems to have 8 MB PSRAM.
 
-This are the build_flags that worked to enable the external RAM. As a warning, this might change once the IDF version is upgraded to 4.4 or 5 and it will need to be refactored. The best way to do it will be to check what defines use the right version in the command line and then define a new environment called IDF_VER_X which contains the right flags.
+This are the build_flags that worked to enable the external RAM. As a warning, this might change once the IDF version is upgraded to 4.4 or 5 and it will need to be refactored. The best way to do it will be to check what defines use the right version in the command line and then define a new environment called IDF_VER_X which contains the right flags. This is just experimental to prove you could inject this configuration without menuconfig but please don’t use it, is not a safe way to setup your MCU build environment!
 
 ```
 ; platformio.ini
