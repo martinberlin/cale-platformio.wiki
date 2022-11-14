@@ -55,3 +55,7 @@ build_flags =
 ; PSRAM SPEED:
   -D CONFIG_SPIRAM_SPEED_40M
 ```
+
+#### Related information
+
+[platform-espressif32/issues/175 PSRAM configuration](https://github.com/platformio/platform-espressif32/issues/175)
