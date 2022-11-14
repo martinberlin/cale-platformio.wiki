@@ -18,7 +18,7 @@ If the buffer is instantiated using MALLOC_CAP_SPIRAM then this will be placed d
 
 ## Using menuconfig in Platformio
 
-You don't need to specify PSRAM flags manually in the ini file. Just open a terminal and run:
+You don't need to specify PSRAM flags manually in the ini file. Just open a terminal inside Platformio and run:
 
     pio run -t menuconfig
 
