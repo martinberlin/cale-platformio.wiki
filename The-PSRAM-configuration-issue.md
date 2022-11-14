@@ -59,3 +59,7 @@ build_flags =
 #### Related information
 
 [platform-espressif32/issues/175 PSRAM configuration](https://github.com/platformio/platform-espressif32/issues/175)
+
+Board used for testing: [Lolin D32-PRO](https://doc.riot-os.org/group__boards__esp32__wemos-lolin-d32-pro.html)
+![d32_pro_v2 0 0_1_16x16](https://user-images.githubusercontent.com/2692928/201676159-80d4bb42-069d-44fb-a9ea-0a41f8186ffc.jpg)
+
