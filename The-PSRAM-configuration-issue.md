@@ -16,6 +16,14 @@ If the buffer is instantiated using MALLOC_CAP_SPIRAM then this will be placed d
     uint8_t _buffer[GDEY073D46_BUFFER_SIZE];
 ```
 
+## Using menuconfig in Platformio
+
+You don't need to specify PSRAM flags manually in the ini file. Just open a terminal and run:
+
+    pio run -t menuconfig
+
+My experimentation below was to have a platformio.ini setting that works with PSRAM without running menuconfig. But it's much safer to run menuconfig like specified above, just make sure to make enough space in the Platformio terminal
+
 ## Adjusting platformio.ini to boot with PSRAM
 
 For that reason we loosed one hour testing configuration in order to leave a working version. We are using as a test MCU the Lolin 32 PRO that seems to have 8 MB PSRAM.
