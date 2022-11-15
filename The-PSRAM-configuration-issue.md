@@ -1,5 +1,5 @@
 Configuring external SPI RAM in ESP-IDF is a breeze since once you open menuconfig, it basically chooses most right defines for you.
-But is not straight-forward when building IDF Firmware in Platformio IDE. Please note that PSRAM is only used in some classes like the big 12.48" or 7 color displays that have a buffer that is big enough to leave you very little DRAM available.
+And the same can be done in Platformio but inside a terminal window. Please note that PSRAM is only used in some classes like the big 12.48" or 7 color displays that have a buffer that is big enough to leave you very little DRAM available.
 Then you will simply see the error **dram section does not fit** and you won't be able to compile. That's why in those cases is essential to place this big buffer in the external RAM. 
 
 ## How to know if the class uses PSRAM
@@ -22,7 +22,7 @@ You don't need to specify PSRAM flags manually in the ini file. Just open a term
 
     pio run -t menuconfig
 
-My experimentation below was to have a platformio.ini setting that works with PSRAM without running menuconfig. But it's much safer to run menuconfig like specified above, just make sure to make enough space in the Platformio terminal
+My experimentation below was to have a platformio.ini setting that works with PSRAM without running menuconfig. But it's much safer to run menuconfig like specified above, just make sure to make enough space in the Platformio terminal since depending on MCU and IDF versions this defines might be different.
 
 ## Adjusting platformio.ini to boot with PSRAM
 
