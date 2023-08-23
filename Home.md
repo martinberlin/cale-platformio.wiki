@@ -26,3 +26,11 @@ UPDATE: I know what to do here, will just create a define in build_flags to prev
 SOLVED!  
 
 If you have any idea about improving the experience of building this repository please write a detailed issue about it, or even better, a pull-request that will be reviewed by our team to give you feedback. Thanks for using our repository and enjoy building your firmware!
+
+**ERROR 2**
+
+If you get this warning:  error: 'portTICK_RATE_MS' was not declared in this scope then try this: 
+
+  pio run -t menuconfig
+
+And then navigate to Components --> FreeRTOS ---> Enable BACKWARDS_COMPATIBILITY
